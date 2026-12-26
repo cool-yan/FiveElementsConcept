@@ -1,1 +1,67 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five Elements Chronicles · Sprite Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="eyebrow">FIVE ELEMENTS / PLAYTEST</div>
+    <button id="language" class="language" type="button">中文</button>
+    <h1 data-i18n="Five Elements · Sprite Lab">Five Elements · Sprite Lab</h1>
+    <p data-i18n="Side-scrolling combat and asset preview">Side-scrolling combat and asset preview</p>
+  </header>
+  <main>
+    <nav id="tabs" aria-label="Playtest modes">
+      <button id="playTab" class="active" data-i18n="Combat demo">Combat demo</button>
+      <button id="galleryTab" data-i18n="Asset inspector">Asset inspector</button>
+    </nav>
+    <section id="playPanel">
+      <div class="stage">
+        <canvas id="game" width="1120" height="490" aria-label="Side-scrolling combat scene"></canvas>
+        <div id="loading" data-i18n="Loading assets…">Loading assets…</div>
+      </div>
+      <div class="toolbar">
+        <span id="status" data-i18n="Ready">Ready</span>
+        <div><button id="pause" data-i18n="Pause">Pause</button> <button id="reset" data-i18n="Reset">Reset</button></div>
+      </div>
+      <h2 data-i18n="Controls and skills">Controls and skills</h2>
+      <div class="controls">
+        <span><kbd>A</kbd> <kbd>D</kbd> <b data-i18n="Move">Move</b></span>
+        <span><kbd>W</kbd> / <kbd>Space</kbd> <b data-i18n="Jump">Jump</b></span>
+        <span><kbd>Shift</kbd> <b data-i18n="Dodge">Dodge</b></span>
+        <span><kbd>J</kbd> <b data-i18n="Attack">Attack</b></span>
+        <span><kbd>K</kbd> <kbd>L</kbd> <kbd>U</kbd> <kbd>I</kbd> <kbd>O</kbd> <b data-i18n="Skills 1–5">Skills 1–5</b></span>
+      </div>
+      <div id="skills" class="skills"></div>
+      <p class="note" data-i18n="Click a skill card or press K / L / U / I / O to cast. The Stone Guard approaches and attacks. Parry or dodge to avoid damage. The scene and combat values are for asset testing.">Click a skill card or press K / L / U / I / O to cast. The Stone Guard approaches and attacks. Parry or dodge to avoid damage. The scene and combat values are for asset testing.</p>
+    </section>
+    <section id="galleryPanel" hidden>
+      <div class="inspector">
+        <aside id="assetList"></aside>
+        <article>
+          <h2 id="assetTitle" data-i18n="Select an asset">Select an asset</h2>
+          <div class="previewTools">
+            <label><span data-i18n="Background">Background</span>
+              <select id="background">
+                <option value="checker" data-i18n="Checkerboard">Checkerboard</option>
+                <option value="dark" data-i18n="Dark">Dark</option>
+                <option value="light" data-i18n="Light">Light</option>
+              </select>
+            </label>
+            <label><input type="checkbox" id="grid" checked> <span data-i18n="Show crop guides">Show crop guides</span></label>
+          </div>
+          <div id="preview" class="preview"></div>
+          <p id="assetInfo" class="note"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer data-i18n="Local asset test · Source images remain unchanged">Local asset test · Source images remain unchanged</footer>
+  <script src="i18n.js"></script>
+  <script src="assets.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
